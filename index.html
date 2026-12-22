@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="scene">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpaceEight // 2026</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img id="brandLogo" alt="SpaceEight logo" class="hidden" />
+        <div><strong>SpaceEight</strong> <small>2026 · EST. 2004</small></div>
+      </div>
+      <div class="row" id="skinSwitcher"></div>
+    </header>
+
+    <div class="auth-bar">
+      <span id="authStatus">Signed out</span>
+      <input id="authEmail" type="email" placeholder="email" />
+      <input id="authPassword" type="password" placeholder="password (6+ chars)" />
+      <input id="authHandle" type="text" placeholder="handle (a-z0-9_)" />
+      <button id="signUpBtn" type="button">Create Account</button>
+      <button id="signInBtn" type="button" class="secondary">Log In</button>
+      <button id="signOutBtn" type="button" class="secondary hidden">Log Out</button>
+      <select id="profilePicker" style="width:auto;margin-bottom:0;"></select>
+    </div>
+
+    <div class="marquee" id="marqueeBar">★ SPACEEIGHT 2026 ★</div>
+    <div class="msg" id="statusBanner"></div>
+
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab="profile">Profile</button>
+      <button type="button" data-tab="media" class="secondary">Music & Videos</button>
+      <button type="button" data-tab="messages" class="secondary">Messages</button>
+      <button type="button" data-tab="bulletins" class="secondary">Bulletins</button>
+      <button type="button" data-tab="directory" class="secondary">Directory & Friends</button>
+      <button type="button" data-tab="settings" class="secondary">Settings</button>
+    </nav>
+
+    <section id="tab-profile" class="grid">
+      <aside>
+        <div class="box">
+          <div class="box-title" id="profileTitle">Loading...</div>
+          <div class="box-body">
+            <img id="avatarImg" class="avatar" alt="Avatar" />
+            <p><strong>Mood:</strong> <span id="moodText"></span><br/><strong>Status:</strong> <span id="statusText"></span></p>
+            <audio id="profileAudio" controls class="hidden" style="width:100%;"></audio>
+            <div class="row" style="margin-top:8px;">
+              <button id="friendBtn" type="button" class="hidden">+ Add Friend</button>
+              <button id="dmShortcutBtn" type="button" class="secondary hidden">✉ Message</button>
+              <button id="copyLinkBtn" type="button" class="secondary">Copy Link</button>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-title">Interests</div>
+          <div class="box-body" id="interestsBox"></div>
+        </div>
+      </aside>
+      <main>
+        <div class="box">
+          <div class="box-title">About Me</div>
+          <div class="box-body" id="bioText"></div>
+        </div>
+        <div class="box">
+          <div class="box-title">Top 8 Friends</div>
+          <div class="box-body"><div class="top8" id="top8Grid"></div></div>
+        </div>
+        <div class="box">
+          <div class="box-title">Guestbook</div>
+          <div class="box-body">
+            <form id="commentForm">
+              <textarea id="commentBody" rows="2" placeholder="Sign in to leave a comment..."></textarea>
+              <button type="submit">Post Comment</button>
+            </form>
+            <div id="commentsList" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <section id="tab-media" class="box hidden" style="margin:12px;">
+      <div class="box-title">Music & Videos</div>
+      <div class="box-body">
+        <form id="mediaForm" class="row">
+          <select id="mediaKind" style="width:auto;margin-bottom:0;">
+            <option value="audio">Audio</option>
+            <option value="video">Video</option>
+          </select>
+          <input id="mediaFile" type="file" accept="audio/*,video/*" style="width:auto;margin-bottom:0;" />
+          <button type="submit">Upload</button>
+        </form>
+        <div id="mediaList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-messages" class="box hidden" style="margin:12px;">
+      <div class="box-title">Direct Messages</div>
+      <div class="box-body">
+        <select id="dmRecipient"></select>
+        <div id="dmThread"></div>
+        <form id="dmForm">
+          <textarea id="dmBody" rows="2" placeholder="Write a message..."></textarea>
+          <button type="submit">Send DM</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-bulletins" class="box hidden" style="margin:12px;">
+      <div class="box-title">Bulletins</div>
+      <div class="box-body">
+        <form id="bulletinForm">
+          <input id="bulletinTitle" placeholder="Bulletin subject" />
+          <textarea id="bulletinBody" rows="2" placeholder="Share an update..."></textarea>
+          <button type="submit">Post Bulletin</button>
+        </form>
+        <div id="bulletinsList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-directory" class="box hidden" style="margin:12px;">
+      <div class="box-title">Directory & Friends</div>
+      <div class="box-body" id="directoryList"></div>
+    </section>
+
+    <section id="tab-settings" class="box hidden" style="margin:12px;">
+      <div class="box-title">Profile & Skin Settings</div>
+      <div class="box-body">
+        <form id="settingsForm">
+          <input id="setDisplayName" placeholder="Display name" />
+          <input id="setMood" placeholder="Mood" />
+          <input id="setStatus" placeholder="Status" />
+          <input id="setMarquee" placeholder="Marquee text" />
+          <textarea id="setBio" rows="3" placeholder="About me"></textarea>
+          <input id="setInterestGeneral" placeholder="Interests: General" />
+          <input id="setInterestMusic" placeholder="Interests: Music" />
+          <input id="setInterestMovies" placeholder="Interests: Movies" />
+          <input id="setSkinScene" placeholder="Skin 1 name" />
+          <input id="setSkinBebo" placeholder="Skin 2 name" />
+          <input id="setSkinAero" placeholder="Skin 3 name" />
+          <input id="setLogoUrl" placeholder="Header logo URL (https://...)" />
+          <label><input id="setAvatarFile" type="file" accept="image/*" /> Upload Avatar</label>
+          <label><input id="setAllowComments" type="checkbox" /> Allow guestbook comments</label>
+          <button type="submit">Save Profile</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
